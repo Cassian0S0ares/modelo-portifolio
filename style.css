@@ -673,6 +673,141 @@ input, textarea {
     margin-top: 0.25rem;
 }
 
+/* ---- Experiencia ---- */
+.timeline {
+    position: relative;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, var(--clr-gradient-start), var(--clr-gradient-end));
+    border-radius: 2px;
+}
+
+.timeline__item {
+    position: relative;
+    width: 50%;
+    padding-right: 3rem;
+    margin-bottom: 2.5rem;
+}
+
+.timeline__item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline__item:nth-child(even) {
+    margin-left: 50%;
+    padding-right: 0;
+    padding-left: 3rem;
+}
+
+.timeline__icon {
+    position: absolute;
+    top: 1.25rem;
+    right: -22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--clr-surface);
+    border: 2px solid var(--clr-primary);
+    color: var(--clr-primary);
+    box-shadow: 0 0 0 6px var(--clr-primary-glow);
+    z-index: 1;
+}
+
+.timeline__item:nth-child(even) .timeline__icon {
+    right: auto;
+    left: -22px;
+}
+
+.timeline__card {
+    padding: 1.5rem;
+    background: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition);
+}
+
+.timeline__card:hover {
+    border-color: var(--clr-primary);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.timeline__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.timeline__type {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--clr-accent);
+}
+
+.timeline__date {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--clr-primary);
+    background: var(--clr-primary-glow);
+    padding: 0.15rem 0.6rem;
+    border-radius: var(--radius-xl);
+}
+
+.timeline__title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.timeline__org {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.timeline__desc {
+    font-size: 0.92rem;
+    color: var(--clr-text-light);
+    line-height: 1.7;
+}
+
+.timeline__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1rem;
+}
+
+.timeline__tags span {
+    font-size: 0.75rem;
+    font-weight: 500;
+    font-family: var(--font-code);
+    color: var(--clr-text-light);
+    background: var(--clr-surface-hover);
+    border: 1px solid var(--clr-border);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-sm);
+}
+
 /* ---- Projetos ---- */
 .projetos {
     background: var(--clr-bg-alt);
@@ -973,49 +1108,8 @@ input, textarea {
 
 /* ---- Contato ---- */
 .contato__grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 3rem;
-    align-items: start;
-}
-
-.contato__form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.form__group {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.form__label {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--clr-text-light);
-}
-
-.form__input {
-    padding: 0.85rem 1rem;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--clr-border);
-    background: var(--clr-surface);
-    color: var(--clr-text);
-    font-size: 0.95rem;
-    transition: all var(--transition);
-    outline: none;
-}
-
-.form__input:focus {
-    border-color: var(--clr-primary);
-    box-shadow: 0 0 0 3px var(--clr-primary-glow);
-}
-
-.form__textarea {
-    resize: vertical;
-    min-height: 120px;
+    max-width: 600px;
+    margin: 0 auto;
 }
 
 .contato__info {
@@ -1190,13 +1284,35 @@ input, textarea {
     .stack__categories {
         grid-template-columns: 1fr;
     }
-
-    .contato__grid {
-        grid-template-columns: 1fr;
-    }
 }
 
 @media (max-width: 768px) {
+    .timeline::before {
+        left: 22px;
+    }
+
+    .timeline__item,
+    .timeline__item:nth-child(even) {
+        width: 100%;
+        margin-left: 0;
+        padding-left: 4rem;
+        padding-right: 0;
+    }
+
+    .timeline__icon,
+    .timeline__item:nth-child(even) .timeline__icon {
+        left: 0;
+        right: auto;
+    }
+
+    .timeline__item.reveal--right {
+        transform: translateX(-40px);
+    }
+
+    .timeline__item.reveal.active {
+        transform: translate(0, 0);
+    }
+
     .nav__toggle {
         display: flex;
     }

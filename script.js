@@ -248,80 +248,6 @@
         });
     }
 
-    /* ---- EmailJS Config ---- */
-// INSTRUCOES: Substitua os valores abaixo pelos seus dados do EmailJS
-// 1. Crie uma conta gratuita em https://www.emailjs.com
-// 2. Crie um Email Service (Gmail, Outlook, etc.) e copie o Service ID
-// 3. Crie um Email Template e copie o Template ID
-// 4. Copie sua Public Key em Account > API Keys
-const EMAILJS_PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
-const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-
-/* ---- Contact Form ---- */
-function initContactForm() {
-    const form = document.getElementById('contact-form');
-    if (!form) return;
-
-    // Inicializa EmailJS
-    if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-    }
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-
-        const name = form.querySelector('#name').value.trim();
-        const email = form.querySelector('#email').value.trim();
-        const message = form.querySelector('#message').value.trim();
-
-        if (!name || !email || !message) {
-            showNotification('Por favor, preencha todos os campos obrigatorios.', 'error');
-            return;
-        }
-
-        // Validacao basica de email
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            showNotification('Por favor, insira um email valido.', 'error');
-            return;
-        }
-
-        const btn = form.querySelector('button[type="submit"]');
-        const originalText = btn.innerHTML;
-        btn.innerHTML = '<span class="spinner"></span> Enviando...';
-        btn.disabled = true;
-
-        // Verifica se EmailJS esta configurado
-        if (typeof emailjs !== 'undefined' && EMAILJS_PUBLIC_KEY !== 'YOUR_PUBLIC_KEY') {
-            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                from_name: name,
-                from_email: email,
-                message: message
-            }).then(() => {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                form.reset();
-                showNotification('Mensagem enviada com sucesso!', 'success');
-            }).catch((error) => {
-                console.error('EmailJS Error:', error);
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                showNotification('Erro ao enviar mensagem. Tente novamente.', 'error');
-            });
-        } else {
-            // Fallback: abre o client de email local
-            const subject = encodeURIComponent('Contato pelo Portfolio - ' + name);
-            const body = encodeURIComponent('Nome: ' + name + '\nEmail: ' + email + '\n\nMensagem:\n' + message);
-            window.location.href = 'mailto:seuemail@exemplo.com?subject=' + subject + '&body=' + body;
-            btn.innerHTML = originalText;
-            btn.disabled = false;
-            form.reset();
-            showNotification('Abrindo seu cliente de email...', 'success');
-        }
-    });
-}
-
 /* ---- Notification ---- */
     function showNotification(message, type) {
         const existing = document.querySelector('.notification');
@@ -419,7 +345,6 @@ function initContactForm() {
         initCounters();
         initProjectFilter();
         initBackToTop();
-        initContactForm();
         initCVDownload();
         initSmoothScroll();
     }
